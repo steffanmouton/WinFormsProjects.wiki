@@ -1,0 +1,286 @@
+# RPG Character Creator Documentation
+
+Steffan Mouton
+
+s188045
+
+CSharp Assessment
+
+## Requirements Documentation
+
+- Description of Problem
+  - Name: C# Tool Application
+  - Problem Statement: Create a C# tool application. Must implement a GUI comprised of standard widgets or components. Must save, read, and edit text files, created and used by the tool, that serve some purpose for a potential video game.
+  - Problem Specification: Create an RPG character creator that can Save, Load, and Edit a Character with Name, Class, Race, and standard Statistics.
+  Must demonstrate Arrays of custom complex data types, including iteration over arrays (lists and LINQ). Standard Array Processing Algorithms. Object orient principles including member variables, inheritance, polymotphism and multiple constructors. Must have a built version of the tool application that can be run externally from IDE. Source Code and Project Files must show good coding practices.
+
+- Input Information
+  - Nothing needed
+- Output Information
+  - Can create and save to JSON files, which store Character class instance data.
+
+- User Interface Information
+  - Description: The user is able to interact with the Program through a form designed in WinForms
+
+## Design Documentation
+
+- System Architecture Description
+  - [Click here to view design documentation and flow chart](https://docs.google.com/document/d/1N4yvq8AHySr1Tc5E8ct7D-_1K_k-FCszHsI5mnG0oi4/edit?usp=sharing)
+- Information about the objects
+  - *Class Information*
+    - Name: Character
+      - Description: Singleton design. Class contains the data for the character being worked on.
+      - Base Class: NA
+      - Class Attributes
+        - Name: onCharacterChanged
+          - Description: Delegate to be called when character data is changed.
+          - Type: delegate
+          - Range of Acceptable Values: delegates
+        - Name: INSTANCE
+          - Description: Instance of the singleton.
+          - Type: static Character
+          - Range of Acceptable Values: new Character()
+        - Name: STATNAME
+          - Description: Enumerator for Stats
+          - Type: enum
+          - Range of Acceptable Values: Predefined.
+        - Name: StatBlock
+          - Description: Dictionary interface to hold character Stats
+          - Type: IDictionary
+          - Range of Acceptable Values: <string, Stat>
+        - Name: Instance
+          - Description: Property for ensuring that there is only one Instance of the singleton
+          - Type: static Character
+          - Range of Acceptable Values: Instance
+        - Name: _cname
+          - Description: backing field for Name property
+          - Type: string
+          - Range of Acceptable Values: string
+        - Name: _charRace
+          - Description: backing field for Character Race
+          - Type: Race
+          - Range of Acceptable Values: Race
+        - Name: _classImplementation
+          - Description: Backing field for ClassImplementation property
+          - Type: IClass
+          - Range of Acceptable Values: ClassImplementation
+      - Class Operations
+        - Prototype: void Load();
+          - Description: Deserializes a JSON file and assigns its values to the Character singleton
+          - Pre-Conditions: Character singleton initialized and an appropriate JSON file exists
+          - Post-Conditions: Character singleton data is set to previously saved character
+          - Visibility: Public
+        - Prototype: void Save();
+          - Description: Serializes the character singleton and creates or saves to a JSON file of the Character's name.
+          - Pre-Conditions: Character exists
+          - Post-Conditions: Character save file is saved or edited with current character data
+          - Visibility: Public
+        - Prototype: void Clear();
+          - Description: Resets the character singleton to default values
+          - Pre-Conditions: Character singleton exists
+          - Post-Conditions: Character singleton uses default values
+          - Visibility: Public
+        - Prototype: Character();
+          - Description: Default constructor for the Character. Generates a StatBlock list with the 6 standard stats taken from STATNAME. Sets name to null and race and class to new instances.
+          - Pre-Conditions: App is running and the Character singleton is instantiated
+          - Post-Conditions: Character data set to default
+          - Visibility: Private
+        - Prototype: string generateFileName();
+          - Description: returns a string for use in saving the character as a .json file
+          - Pre-Conditions: Character exists and is being saved
+          - Post-Conditions: String returned combining Character Name with .json
+          - Visibility: Public
+        - Prototype: string ReturnTitle()
+          - Description: Formats and returns a string built out of the Character name, race, and class for display in the application
+          - Pre-Conditions: Character exists and the form is being updated
+          - Post-Conditions: Character Title on App is updated
+          - Visibility: Public
+    - Name: FileSelector
+      - Description: File Selector singleton. Keeps track of file path data as needed.
+      - Base Class: NA
+      - Class Attributes
+        - Name: INSTANCE
+          - Description: Instance of itself for singleton functionality
+          - Type: static FileSelector
+          - Range of Acceptable Values: new FileSelector()
+        - Name: defaultFilePath
+          - Description: Autoproperty for storing default file path
+          - Type: string
+          - Range of Acceptable Values: string
+        - Name: selectedFilePath
+          - Description: Autoproperty for storing selected file path
+          - Type: string
+          - Range of Acceptable Values: string
+        - Name: selectedFileData
+          - Description: Autoproperty for storing the selected file's data
+          - Type: string
+          - Range of Acceptable Values: string
+        - Name: Instance
+          - Description: Autoproperty for getting the singleton
+          - Type: static Fileselector
+          - Range of Acceptable Values: string
+      - Class Operations
+        - Prototype: FileSelector()
+          - Description: Default constructor to set the default filePath
+          - Pre-Conditions: Instance of FileSelector is being created
+          - Post-Conditions: FileSelector has its defaultFilePath set to the proper file location
+          - Visibility: Public
+    - Name: IClass
+      - Description: Interface for Character RPG Class
+      - Base Class: NA
+      - Class Attributes
+        - Name: Name
+          - Description: Autoproperty for the Name of the RPG class
+          - Range of Acceptable Values: String
+    - Name: RPGClass
+      - Description: Class that holds the current Character RPG Class data
+      - Base Class: IClass
+      - Class Attributes
+        - Name: Name
+          - Description: Autoproperty for the Name of the RPG class
+          - Range of Acceptable Values: string
+        - Name: _nameImplementation
+          - Description: Instance of the IClass by Interface
+          - Range of Acceptable Values: ClassNameGenerator();
+        - Name: RecStats
+          - Description: Autoproperty holding the recommended stats for the class
+          - Range of Acceptable Values: string
+    - Name: ClassNameGenerator
+      - Description: Class that generates the name for the _nameImplementation in RPGClass
+      - Base Class: IClass
+      - Class Attributes
+        - Name: Name
+          - Description: Autoproperty for the Name of the RPG class
+          - Range of Acceptable Values: string
+    - Name: Race
+      - Description: Class containing information regarding a Character Race
+      - Base Class: NA
+      - Class Attributes
+        - Name: Name
+          - Description: The name of the character race
+    - Name: Stat
+      - Description: Individual Statistic, to be put into a list for the character
+      - Base Class: NA
+      - Class Attributes
+        - Name: _statistic
+          - Description: Backing field of StatVal, actual value of the statistic
+          - Range of Acceptable Values: int
+        - Name: StatVal
+          - Description: Autoproperty, returns or sets _statistic
+          - Range of Acceptable Values: int
+        - Name: Mod
+          - Description: Autoproperty, returns the Modifier value of _statistic
+          - Range of Acceptable Values: int
+    - Name: RaceClassNameSelector
+      - Description: Custom control. Contains fields for Name, Class, and Race.
+      - Base Class: NA
+      - Class Attributes
+        - Name: charDetailsGroupBox
+          - Description: Container for the entire control
+        - Name: nameTextbox
+          - Description: Text box for the character name
+        - Name: classDropdown
+          - Description: Dropdown allowing selection of class
+        - Name: raceDropdown
+          - Description: Dropdown allowing selection of race
+        - Name: nameLabel
+          - Description: Indicates Name field
+        - Name: classLabel
+          - Description: Indicates class field
+        - Name: raceLabel
+          - Description: Indicates race field
+        - Name: myToolTip
+          - Description: Tooltip Controller
+      - Class Operations
+        - Prototype: RaceClassNameSelector();
+          - Description: Default constructor of WinForms. Do not edit.
+          - Pre-Conditions: PrimaryForm is generated
+          - Post-Conditions: Component is initialized
+          - Visibility: Public
+        - Prototype: void raceDropdown_SelectedIndexChanged(object sender, EventArgs e);
+          - Description: Called on the raceDropdown being changed. Sets Character race
+          - Pre-Conditions: raceDropdown is changed. 
+          - Post-Conditions: Character Race is set to current selection
+          - Visibility: Private
+        - Prototype: void classDropdown_SelectedIndexChanged(object sender, EventArgs e);
+          - Description: Called on the classDropdown being changed. Sets Character class
+          - Pre-Conditions: classDropdown is changed. 
+          - Post-Conditions: Character Class is set to current selection
+          - Visibility: Private
+        - Prototype: void nameTextbox_TextChanged(object sender, EventArgs e);
+          - Description: Called on the nameTextbox being changed
+          - Pre-Conditions: nameTextbox is changed. 
+          - Post-Conditions: Character Name is set to current entry
+          - Visibility: Private
+        - Prototype: void UpdateSelectorInfo();
+          - Description: Makes sure the form displays to the user the current status of the Character.
+          - Pre-Conditions: Character info is changed 
+          - Post-Conditions: Form accurately reflects current state of Character
+          - Visibility: public
+        - Prototype: void RaceClassNameSelector_Load(object sender, EventArgs e);
+          - Description: Called upon loading this custom control. Displays current character data to the form display.
+          - Pre-Conditions: This custom control is loaded
+          - Post-Conditions: All data on form is set to Character values
+          - Visibility: Private
+    - Name: PrimaryWindow
+      - Description: The main screen of the application. Contains custom controls and a Title Label. Also has Menu Bar for added functions and a large Save button
+      - Base Class: Form
+      - Class Attributes
+        - Name: raceClassNameSelector1
+          - Description: Custom control, allows for input to change character details
+        - Name: menuStrip1
+          - Description: Menustrip containing app options. Load, Save, New, and Quit
+        - Name: statBlockGroupBox
+          - Description: Custom control, allows for changing Stats
+        - Name: fullCharTitle
+          - Description: Displays character's full title
+        - Name: exportButton
+          - Description: Exports character as JSON file
+        - Name: toolTip1
+          - Description: ToolTip controller
+      - Class Operations
+        - Prototype: PrimaryWindow();
+          - Description: Default constructor of WinForms. Do not edit.
+          - Pre-Conditions: PrimaryForm is generated
+          - Post-Conditions: Component is initialized
+          - Visibility: Public
+        - Prototype: void PrimaryWindow_Load(object sender, EventArgs e);
+          - Description: On loading this form, the Title label is set to character's info. Also, sets a delegate that updates the title every time the character info changes
+          - Pre-Conditions: Primary Window is generated
+          - Post-Conditions: Primary Window is loaded
+          - Visibility: Private
+        - Prototype: void newToolStripMenuItem_Click(object sender, EventArgs e);
+          - Description: Clears the Character
+          - Pre-Conditions: Character exists
+          - Post-Conditions: Character.Clear(), resetting data
+          - Visibility: Private
+        - Prototype: void loadToolStripMenuItem_Click(object sender, EventArgs e);
+          - Description: Opens file dialog, allows user to select a file. If proper JSON selected, character is set to data therein.
+          - Pre-Conditions: Character Exists 
+          - Post-Conditions: Character data set to saved data
+          - Visibility: Private
+        - Prototype: void quitToolStripMenuItem_Click(object sender, EventArgs e);
+          - Description: Completely closes the application.
+          - Pre-Conditions: Application is running
+          - Post-Conditions: Application.Exit(), closes entire application
+          - Visibility: private
+        - Prototype: void exportButton_Click(object sender, EventArgs e);
+          - Description: Saves the character
+          - Pre-Conditions: Character exists
+          - Post-Conditions: Character.Instance.Save(), saved character
+          - Visibility: Private
+        - Prototype: void exportAsJSONToolStripMenuItem_Click(object sender, EventArgs e);
+          - Description: Saves the character
+          - Pre-Conditions: Character exists
+          - Post-Conditions: Character.Instance.Save(), saved character
+          - Visibility: Private
+    - Name: SourceData
+      - Description: Class containing the data from the Role Playing Game source, such as available races, classes, and their recommened stats.
+      - Base Class: NA
+      - Class Attributes
+        - Name: races
+          - Description: List of the available races
+          - Range of Acceptable Values: Race
+        - Name: classes
+          - Description: List of the available classes
+          - Range of Acceptable Values: IClass
